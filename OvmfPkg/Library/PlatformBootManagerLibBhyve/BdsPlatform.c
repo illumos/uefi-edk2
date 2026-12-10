@@ -1293,13 +1293,16 @@ PciAcpiInitialization (
       PciWrite8 (PCI_LIB_ADDRESS (0, 0x1f, 0, 0x6b), 0x0b); // H
       break;
     default:
+      //
+      // bhyve can be run without a host bridge, in which case there is
+      // nothing at 00:00.0 and nothing more to do here.
+      //
       DEBUG ((
-        DEBUG_ERROR,
+        DEBUG_WARN,
         "%a: Unknown Host Bridge Device ID: 0x%04x\n",
         __func__,
         mHostBridgeDevId
         ));
-      ASSERT (FALSE);
       return;
   }
 
